@@ -24,11 +24,22 @@ class Book extends Database
         return $query->execute();
     }
 
-    public function viewBooks($search = "") 
+    public function viewBooks($search = "", $genre = "") 
     {
-        $sql = "SELECT * FROM book WHERE title LIKE CONCAT('%', :search, '%') ORDER BY title ASC";
+        $sql = "SELECT * FROM book WHERE title LIKE CONCAT('%', :search, '%')";
+        
+        if (!empty($genre)) {
+            $sql .= " AND genre = :genre";
+        }
+
+        $sql .= " ORDER BY title ASC";
+        
         $query = $this->connect()->prepare($sql);
         $query->bindParam(":search", $search);
+        
+        if (!empty($genre)) {
+            $query->bindParam(":genre", $genre);
+        }
         
         if ($query->execute()) 
         {
