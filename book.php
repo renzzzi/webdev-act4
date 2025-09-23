@@ -10,6 +10,23 @@ class Book extends Database
     public $genre = "";
     public $publicationYear = "";
 
+    public function fetchBook($bookId)
+    {
+        $sql = "SELECT * FROM book WHERE id = :id";
+
+        $query = $this->connect()->prepare($sql);
+        $query->bindParam(":id", $bookId);
+
+        if ($query->execute())
+        {
+            return $query->fetch();
+        }
+        else
+        {
+            return null;
+        }
+    }
+
     public function addBook() 
     {
         $sql = "INSERT INTO book (title, author, genre, publicationYear) VALUES (:title, :author, :genre, :publicationYear)";
@@ -49,6 +66,33 @@ class Book extends Database
         {
             return null;
         }
+    }
+
+    public function editBook($bookId)
+    {
+        $sql = "UPDATE book SET title = :title, author = :author,
+                genre = :genre, publicationYear = :publicationYear
+                WHERE id = :id";
+        
+        $query = $this->connect()->prepare($sql);
+        
+        $query->bindParam(":title", $this->title);
+        $query->bindParam(":author", $this->author);
+        $query->bindParam(":genre", $this->genre);
+        $query->bindParam(":publicationYear", $this->publicationYear);
+        $query->bindParam(":id", $bookId);
+
+        return $query->execute();
+    }
+
+    public function deleteBook($bookId)
+    {
+        $sql = "DELETE FROM book WHERE id = :id";
+
+        $query = $this->connect()->prepare($sql);
+        $query->bindParam(":id", $bookId);
+
+        return $query->execute();
     }
 
     public function doesBookExist($bookTitle)

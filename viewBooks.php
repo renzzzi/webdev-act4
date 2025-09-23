@@ -48,11 +48,13 @@ if($_SERVER["REQUEST_METHOD"] == "GET")
             <th>Author</th>
             <th>Genre</th>
             <th>Publication Year</th>
+            <th>Actions</th>
         </tr>
         <?php
             $no = 1;
             foreach($bookObj->viewBooks($search, $genre) as $book)
             {
+                $message = "Are you sure you want to delete the book " . $book["title"] . "?";
         ?>
         <tr>
             <td><?= $no++ ?></td>
@@ -60,6 +62,10 @@ if($_SERVER["REQUEST_METHOD"] == "GET")
             <td><?= $book["author"] ?></td>
             <td><?= $book["genre"] ?></td>
             <td><?= $book["publicationYear"] ?></td>
+            <td>
+                <button><a href="editBook.php?id=<?= $book["id"] ?>">Edit</a></button>
+                <button><a href="deleteBook.php?id=<?= $book["id"] ?>" onclick="return confirm('<?= $message ?>')">Delete</a></button>
+            </td>
         </tr>
         <?php
             }

@@ -36,11 +36,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST")
     {
         $errors["publicationYear"] = "Book publication year is required.";
     }
-    else if (!(is_numeric($book["publicationYear"])))
+    elseif (!(is_numeric($book["publicationYear"])))
     {
         $errors["publicationYear"] = "Publication year must be a number";
     }
-    else if ($book["publicationYear"] > date("Y"))
+    elseif ($book["publicationYear"] > date("Y"))
     {
         $errors["publicationYear"] = "Publication year must be on or before the current year.";
     }
